@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCSE Geography Summer 2026 Trial Revision Guide</title>
+    <style>
+        :root {
+            --primary: #2b4c7e;
+            --secondary: #4a7bb0;
+            --accent: #e07a5f;
+            --dark: #2f3e46;
+            --light: #f4f7f6;
+            --white: #ffffff;
+            --success: #2a9d8f;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--light); color: var(--dark); display: flex; height: 100vh; overflow: hidden; }
+        
+        /* Sidebar layout */
+        .sidebar { width: 300px; background-color: var(--primary); color: var(--white); display: flex; flex-direction: column; box-shadow: 2px 0 5px rgba(0,0,0,0.1); }
+        .sidebar-header { padding: 20px; background-color: #1d3557; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .sidebar-header h2 { font-size: 1.2rem; font-weight: 600; letter-spacing: 0.5px; }
+        .sidebar-menu { list-style: none; overflow-y: auto; flex: 1; }
+        .sidebar-item { padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: space-between; }
+        .sidebar-item:hover, .sidebar-item.active { background-color: var(--secondary); }
+        .sidebar-item span { font-size: 0.95rem; font-weight: 500; }
+        
+        /* Main content area */
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--white); }
+        header { background: var(--white); padding: 20px 40px; border-bottom: 1px solid #e5e5e5; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { color: var(--primary); font-size: 1.6rem; font-weight: 700; }
+        .trial-badge { background: var(--accent); color: var(--white); padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+        
+        .content-body { padding: 40px; overflow-y: auto; flex: 1; max-width: 1000px; width: 100%; margin: 0 auto; }
+        .page-section { display: none; animation: fadeIn 0.4s ease; }
+        .page-section.active { display: block; }
+        
+        /* Typography & components */
+        h2 { color: var(--primary); margin-bottom: 15px; font-size: 1.4rem; border-left: 5px solid var(--accent); padding-left: 12px; margin-top: 25px; }
+        h2:first-of-type { margin-top: 0; }
+        h3 { color: var(--secondary); margin: 15px 0 8px 0; font-size: 1.1rem; }
+        p { line-height: 1.6; margin-bottom: 15px; font-size: 1rem; color: #4a5568; }
+        ul, ol { margin-left: 20px; margin-bottom: 15px; color: #4a5568; line-height: 1.6; }
+        li { margin-bottom: 6px; }
+        
+        /* Grid system for tables and columns */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .card { background: var(--light); padding: 20px; border-radius: 8px; border-top: 4px solid var(--primary); box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .card.accent-card { border-top-color: var(--accent); background: #fffcfb; }
+        .card h4 { color: var(--primary); margin-bottom: 8px; font-size: 1rem; }
+        
+        /* Data Tables */
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.95rem; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background-color: var(--primary); color: var(--white); font-weight: 600; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+        
+        /* Quick Quiz styling */
+        .quiz-container { margin-top: 30px; background: #f0f7f4; padding: 25px; border-radius: 10px; border: 1px solid #cce3de; }
+        .quiz-title { color: var(--success); font-weight: 700; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        .question { font-weight: 600; margin-bottom: 12px; color: var(--dark); }
+        .options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; }
+        .option-btn { background: var(--white); border: 1px solid #cbd5e1; padding: 12px 15px; border-radius: 6px; text-align: left; cursor: pointer; transition: all 0.2s; font-size: 0.95rem; }
+        .option-btn:hover { background: #f8fafc; border-color: var(--secondary); }
+        .feedback { display: none; padding: 12px; border-radius: 6px; font-weight: 600; font-size: 0.95rem; margin-top: 10px; }
+        .feedback.correct { display: block; background: #d1fae5; color: #065f46; }
+        .feedback.wrong { display: block; background: #fee2e2; color: #991b1b; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>Geography Shell Trial</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="sidebar-item active" onclick="showSection('overview')"><span>Overview & Info</span></li>
+            <li class="sidebar-item" onclick="showSection('hazards-intro')"><span>1. Natural Hazards Intro</span></li>
+            <li class="sidebar-item" onclick="showSection('tectonics')"><span>2. Tectonic Plates & Margins</span></li>
+            <li class="sidebar-item" onclick="showSection('tectonic-case')"><span>3. Case Studies: Haiti vs Chile</span></li>
+            <li class="sidebar-item" onclick="showSection('tectonic-mgmt')"><span>4. Tectonic Management</span></li>
+            <li class="sidebar-item" onclick="showSection('atmospheric')"><span>5. Atmospheric Circulation</span></li>
+            <li class="sidebar-item" onclick="showSection('tropical-storms')"><span>6. Tropical Storm Formation</span></li>
+            <li class="sidebar-item" onclick="showSection('haiyan')"><span>7. Case Study: Typhoon Haiyan</span></li>
+            <li class="sidebar-item" onclick="showSection('uk-weather')"><span>8. UK Extreme Weather</span></li>
+            <li class="sidebar-item" onclick="showSection('climate-change')"><span>9. Climate Change Factors</span></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <h1 id="section-title">Overview & Trial Info</h1>
+            <div class="trial-badge">90 Mins | Max Mark: 67</div>
+        </header>
+
+        <div class="content-body">
+            
+            <div id="overview" class="page-section active">
+                <h2>Summer 2026 Trial Examination Outline</h2>
+                <p>Welcome to your complete active workspace app for the <strong>Summer 2026 Geography Trial: Shell Revision Guide</strong>. This app contains the entire structured syllabus specifications and content notes required for success.</p>
+                <div class="card" style="margin-top:20px;">
+                    <h4>Key Examination Guidance:</h4>
+                    <ul>
+                        <li><strong>Duration:</strong> 90 minutes. Maximum Mark value of 67.</li>
+                        <li><strong>Question Layout:</strong> A structured mix of low-tariff (1, 2, or 4 marks) and high-tariff (6 and 9 marks) analytical response tasks.</li>
+                        <li><strong>Core Requirement:</strong> You must explicitly build fully developed arguments and utilize clear case study numbers/named real-world operational factors to back up geographical assumptions.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="hazards-intro" class="page-section">
+                <h2>1. Natural Hazards Core Concept</h2>
+                <h3>Definition of a Natural Hazard</h3>
+                <p>A <strong>natural hazard</strong> is a natural event (e.g., earthquake, volcanic eruption, tropical storm, or severe flood) that explicitly threatens human populations or possesses a direct potential to inflict structural damage, structural destruction, and human mortality.</p>
+                <p><em>Syllabus Context Rule:</em> If an extreme geographical action takes place inside a totally isolated wilderness area where no human groups or real estate properties are threatened, it is designated simply as a natural event rather than a natural hazard.</p>
+                
+                <h3>Core Categories</h3>
+                <ul>
+                    <li><strong>Atmospheric Hazards:</strong> Cyclonic events, hurricanes, typhoons, tornadoes, and extreme localized blizzards.</li>
+                    <li><strong>Geological Hazards:</strong> Violent ground movements, sudden earthquakes, active volcanic emissions, and seismic tsunamis.</li>
+                    <li><strong>Geomorphological Hazards:</strong> Mass gravity movements down gradients, including fast mudflows and sudden hillslope landslides.</li>
+                </ul>
+
+                <h3>Factors Controlling Global Hazard Risk</h3>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Physical & Human Core Factors</h4>
+                        <p><strong>Magnitude & Scale:</strong> Higher readings on scientific measurement devices (like the Richter log scale) indicate vastly escalated local destructive powers.</p>
+                        <p><strong>Population Concentrations:</strong> Urbanized zones packing heavy human volumes into small spaces massively escalate systemic vulnerabilities.</p>
+                    </div>
+                    <div class="card accent-card">
+                        <h4>Economic Development & Capacity</h4>
+                        <p><strong>Coping Capacity:</strong> Wealthier sovereign structures construct resilient engineering projects, perform advanced emergency training drills, and apply preventative hazard zoning laws.</p>
+                        <p><strong>Poverty Multipliers:</strong> Lower national wealth limits alternative choices, trapping low-income farming groups into settling along dangerous floodplains or unstable mountainsides.</p>
+                    </div>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="quiz-title">⏱️ Knowledge Check: Hazard Verification</div>
+                    <p class="question">When does an extreme physical event switch to being classified as a true geographical "Natural Hazard"?</p>
+                    <div class="options">
+                        <button class="option-btn" onclick="checkAns(this, true, 'correct-1')">When its perimeter directly overlaps with human communities, infrastructure assets, or economic properties.</button>
+                        <button class="option-btn" onclick="checkAns(this, false, 'correct-1')">As soon as the Richter scale reading exceeds a magnitude of 5.0 regardless of location.</button>
+                    </div>
+                    <div id="correct-1" class="feedback"></div>
+                </div>
+            </div>
+
+            <div id="tectonics" class="page-section">
+                <h2>2. Plate Tectonics Theory & Boundaries</h2>
+                <p>Plate tectonics theory specifies that our outer solid earth crust layer is cracked apart into large semi-rigid tectonic pieces stretching up to 100km thick. These ride slowly above the hotter mantle layers underneath.</p>
+                
+                <div class="card" style="margin-bottom:20px;">
+                    <h4>Crustal Composition Matrix:</h4>
+                    <ul>
+                        <li><strong>Oceanic Crust Plates:</strong> Geologically thin, highly dense, constantly replaced, and comprised primarily of dark heavy basaltic rock.</li>
+                        <li><strong>Continental Crust Plates:</strong> Geologically old, highly thick, low density, and comprised primarily of light granitic rock formations.</li>
+                    </ul>
+                </div>
+
+                <h3>The Three Mandatory Boundary Mechanisms</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Margin Type</th>
+                            <th>Physical Kinetic Action</th>
+                            <th>Resulting Features & Dynamic Hazards</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Constructive (Divergent)</strong></td>
+                            <td>Two adjoining plates pull away from each other. Magma surges upwards to fill the widening gap.</td>
+                            <td>Forms broad shield volcanoes, minor shallow earthquakes, and long mid-ocean oceanic ridge chains.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Destructive (Convergent)</strong></td>
+                            <td>Two plates smash together. Heavy oceanic crust sinks down underneath the lighter continental crust.</td>
+                            <td>Creates deep ocean floor trenches, explosive composite volcanoes, towering fold mountains, and powerful deep earthquakes.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Conservative (Transform)</strong></td>
+                            <td>Plates slide side-by-side past each other at different velocities or in opposing directions.</td>
+                            <td>No crust is generated or destroyed. No magma rises (so no volcanoes exist), but intense friction sparks massive earthquakes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="tectonic-case" class="page-section">
+                <h2>3. Contrasting Tectonic Disasters: Haiti vs. Chile</h2>
+                <p>The syllabus requires specific assessment of how differences in national financial status change the primary impacts, secondary impacts, and emergency recovery rates following an earthquake.</p>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Haiti 2010 (Low Wealth Baseline)</h4>
+                        <ul>
+                            <li><strong>Casualty Count:</strong> Approximately 316,000 deaths.</li>
+                            <li><strong>Structural Loss:</strong> Over 280,000 structural buildings totally ruined.</li>
+                            <li><strong>Economic Shock:</strong> Primary textile industrial hubs wiped out; external aid reliance.</li>
+                            <li><strong>Root Vulnerability:</strong> Weak building regulations, high corruption, and an inability to independently respond quickly.</li>
+                        </ul>
+                    </div>
+                    <div class="card accent-card">
+                        <h4>Chile 2010 (High Wealth Baseline)</h4>
+                        <ul>
+                            <li><strong>Casualty Count:</strong> Approximately 500 total deaths.</li>
+                            <li><strong>Structural Impact:</strong> 220,000 residential homes and 4,500 school structures destroyed.</li>
+                            <li><strong>Economic Status:</strong> Average GDP per capita stood at $15,000; fast internal response funding.</li>
+                            <li><strong>Systemic Advantage:</strong> Stringent earthquake-resistant code enforcement and early tsunami warning systems.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tectonic-mgmt" class="page-section">
+                <h2>4. Tectonic Management: Monitoring & Protection</h2>
+                <p>Structural damage and injury rates can be heavily mitigated using four specialized management criteria:</p>
+                <ul>
+                    <li><strong>Monitoring:</strong> Observing seismic wave charts using seismographs, measuring sulfur dioxide volcanic gas plumes, and tracking physical ground deformation using sat-linked sensors.</li>
+                    <li><strong>Prediction:</strong> Attempting to map past histories to forecast structural failure windows (easier for volcanoes via gas/tilt than unpredictable earthquake faults).</li>
+                    <li><strong>Protection:</strong> Engineering structural safeguards like rolling weights on roofs, lattice steel framework frameworks, and rubber shock absorber base isolation pads.</li>
+                    <li><strong>Planning:</strong> Hazard mapping to regulate zoning permissions and organizing public educational emergency response drills.</li>
+                </ul>
+            </div>
+
+            <div id="atmospheric" class="page-section">
+                <h2>5. Global Atmospheric Circulation Model</h2>
+                <p>Global atmospheric circulation is generated by an unequal distribution of solar energy across the curved surface of the Earth. This differential heating patterns three separate atmospheric circulation loop systems (Hadley, Ferrel, and Polar cells) across each hemisphere.</p>
+                
+                <div class="card">
+                    <h4>Global Climate Patterns Established by Cells:</h4>
+                    <ul>
+                        <li><strong>Equator (0°):</strong> Intense sun input creates continuous rising air paths. This low pressure triggers constant rainfall and seeds tropical storm cells.</li>
+                        <li><strong>Sub-Tropics (30° North & South):</strong> Sinking air patterns generate dry high-pressure zones, forming the major global desert bands.</li>
+                        <li><strong>Mid-Latitudes (60° North):</strong> Warm tropical air meets cold polar air masses along fronts, forming storm depressions over areas like the UK.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="tropical-storms" class="page-section">
+                <h2>6. Tropical Storm Genesis & Internal Structure</h2>
+                <h3>Mandatory Conditions for Formation</h3>
+                <ol>
+                    <li>Deep ocean waters must reach a critical thermal threshold of **at least 27°C**.</li>
+                    <li>A location situated **between 5° and 15° North or South of the Equator** (providing the required Coriolis rotational force).</li>
+                    <li>Low wind shear levels to allow structural storm cloud columns to grow vertically.</li>
+                </ol>
+
+                <h3>Sequence of Storm Mechanics</h3>
+                <p>Intense solar rays heat up the ocean, generating massive rising plumes of warm, moisture-rich thermals. As this air expands upward, it triggers a deep **low-pressure** core. The rising vapor cools at an approximate rate of 1°C per 100 meters, causing rapid condensation that releases latent heat and fuels dense cumulonimbus storm patterns. Surrounding higher pressure winds rush toward the central low-pressure point, spiraling inward due to the Coriolis spin of the planet.</p>
+                
+                <h3>Internal Structural Regions</h3>
+                <ul>
+                    <li><strong>The Eye:</strong> A central core of sinking air characterized by calm, clear conditions.</li>
+                    <li><strong>The Eye Wall:</strong> A ring of intense rising air framing the eye, bringing the strongest winds and heaviest downpours.</li>
+                </ul>
+            </div>
+
+            <div id="haiyan" class="page-section">
+                <h2>7. Named Tropical Storm: Typhoon Haiyan</h2>
+                <p><strong>Contextual Profile:</strong> A catastrophic category 5 system that struck the Philippines (a lower-income nation with an average GDP per capita of $4,700) in November 2013. The city of Tacloban experienced the worst impacts.</p>
+                
+                <h3>Syllabus Impact Matrix</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Impact Window</th>
+                            <th>Social Effects</th>
+                            <th>Economic Damage</th>
+                            <th>Environmental Effects</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Short-Term (Immediate)</strong></td>
+                            <td>Approximately 7,400 people killed. Over 14 million individuals impacted across 46 regional provinces.</td>
+                            <td>$2.9 billion in financial losses. Core agricultural zones for domestic sugar and rice production wiped out.</td>
+                            <td>A massive 25-foot storm surge struck coastal Tacloban. Widespread forest loss and coastal flooding.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Long-Term (Extended)</strong></td>
+                            <td>6 months later, thousands remained stranded in makeshift shelters without access to clean water.</td>
+                            <td>5.9 million workers lost their primary sources of livelihood. Tacloban's main airport terminal was destroyed.</td>
+                            <td>5 million residential properties ruined. Heavy salt-water intrusion ruined agricultural topsoils.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="uk-weather" class="page-section">
+                <h2>8. UK Weather Hazards & Somerset Levels Case Study</h2>
+                <p>The UK experiences distinctive low-pressure systems called **Depressions**. These form where warm subtropical air masses collide with dense, cold polar fronts over the Atlantic, generating high wind speeds and sustained double-front rainfall patterns that move from west to east.</p>
+
+                <h3>The Somerset Levels Flood Disaster (Jan-Feb 2014)</h3>
+                <ul>
+                    <li><strong>Meteorological Cause:</strong> A succession of low-pressure Atlantic depressions brought a historic winter deluge, dropping over 350mm of rainfall in January alone (nearly double the regional average).</li>
+                    <li><strong>Geographical Vulnerability:</strong> Saturated soils, low-lying farm fields, and strong high-tide marine surges along the River Tone and River Parrett blocked natural drainage paths.</li>
+                    <li><strong>Social & Economic Impacts:</strong> Over 600 homes flooded, and 6,900 hectares of farmland were submerged. Villages like Muchelney were completely cut off for weeks, forcing residents to use boats. Total financial damage exceeded £80 million.</li>
+                    <li><strong>Management Engineering Responses:</strong> Emergency teams used high-volume pumps to clear millions of tonnes of stagnant water. Long-term management introduced the <em>Somerset Levels and Moors Flood Action Plan</em>, allocating £20 million to dredge the rivers, build up embankments, and set up permanent pumping systems.</li>
+                </ul>
+            </div>
+
+            <div id="climate-change" class="page-section">
+                <h2>9. Quaternary Climate Change Drivers & Strategies</h2>
+                <p>Over the Quaternary period, global temperatures have fluctuated significantly. Key evidence includes data from ancient deep Antarctic ice cores, which show a strong, direct link between atmospheric CO2 volumes and historical temperature variations. Additional evidence includes rapid modern glacier retreat and shifts in seasonal baselines, such as spring arriving earlier.</p>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Natural Dynamic Forcing Factors</h4>
+                        <p><strong>Milankovitch Cycles:</strong> Changes in Earth's orbital shape, axial tilt, and wobble over thousands of years alter solar radiation distribution.</p>
+                        <p><strong>Volcanic Aerosols:</strong> Major explosive eruptions release sulfur compounds that block sunlight, causing short-term global cooling cycles.</p>
+                        <p><strong>Solar Output:</strong> Cyclical sunspot patterns alter the total solar energy entering our atmosphere.</p>
+                    </div>
+                    <div class="card accent-card">
+                        <h4>Human Anthropogenic Accelerators</h4>
+                        <p><strong>Fossil Fuels:</strong> Burning coal, oil, and gas releases billions of tonnes of greenhouse gases, trapping extra heat in the atmosphere.</p>
+                        <p><strong>Deforestation:</strong> Cutting down major carbon-sink forests leaves more CO2 in the atmosphere.</p>
+                        <p><strong>Agriculture:</strong> Intensive livestock farming and rice paddy cultivation release significant amounts of methane gas ($CH_4$).</p>
+                    </div>
+                </div>
+
+                <h3>Strategic Framework: Mitigation vs. Adaptation</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mitigation Strategies (Addressing the Root Causes)</th>
+                            <th>Adaptation Strategies (Adjusting to the Real-World Impacts)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Switching to low-carbon alternative energy sources (solar, wind, hydro).</td>
+                            <td>Changing regional crop strains to resilient, genetically modified variations.</td>
+                        </tr>
+                        <tr>
+                            <td>Deploying Carbon Capture and Storage (CCS) systems to store emissions underground.</td>
+                            <td>Managing water supplies through regional distribution pipes, deep wells, and new dams.</td>
+                        </tr>
+                        <li>Planting large new forests to absorb carbon from the atmosphere.</td>
+                            <td>Mitigating rising sea levels using the <strong>A-P-E framework</strong>: <em>Abandon</em> low zones, <em>Plan</em> managed retreats, or <em>Engineer</em> heavy sea walls.</td>
+                        </tr>
+                        <tr>
+                            <td>Enforcing binding international policy targets, such as the 2015 Paris Protocol agreements.</td>
+                            <td>Constructing specialized infrastructure to protect vulnerable coastal cities.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function showSection(id) {
+            // Hide all active view states
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+            
+            const menuItems = document.querySelectorAll('.sidebar-item');
+            menuItems.forEach(item => item.classList.remove('active'));
+            
+            // Activate clicked view state
+            document.getElementById(id).classList.add('active');
+            
+            // Find active navigation element to highlight it
+            event.currentTarget.classList.add('active');
+            
+            // Update Title Banner dynamically
+            const label = event.currentTarget.querySelector('span').innerText;
+            document.getElementById('section-title').innerText = label;
+        }
+
+        function checkAns(btn, isCorrect, feedbackId) {
+            const fb = document.getElementById(feedbackId);
+            if(isCorrect) {
+                fb.innerText = "Excellent! You have accurately verified this specification condition.";
+                fb.className = "feedback correct";
+            } else {
+                fb.innerText = "Incorrect choice. Review the physical criteria detailed above and try again.";
+                fb.className = "feedback wrong";
+            }
+        }
+    </script>
+</body>
+</html>
